@@ -24,6 +24,6 @@ export const experiments: Experiment[] = [
   { id: "avatar-group", title: "Avatar hover", description: "Lift, focus and tooltip on hover", Demo: AvatarGroup },
   { id: "bill-printer", title: "Bill generation", description: "A receipt printing out of the machine", Demo: BillPrinter },
   { id: "toolbar", title: "Toolbar", description: "Hover states and delayed tooltips", Demo: Toolbar },
-  { id: "success-badge", title: "Success", description: "Glossy badge with a drawn check", Demo: SuccessBadge },
+  { id: "success-badge", title: "Success", description: "Glossy badge with a check", Demo: SuccessBadge },
   { id: "button-8", title: "Button animation", description: "Smooth transition of states" },
 ];

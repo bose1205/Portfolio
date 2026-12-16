@@ -60,17 +60,8 @@ export function SuccessBadge() {
           }}
         />
         {/* Check: not part of the rotating layer */}
-        <svg viewBox="0 0 24 24" fill="none" className="absolute inset-0 m-auto size-10 drop-shadow-[0_1px_1px_rgba(10,60,10,0.4)]">
-          <motion.path
-            d="M20 6 9 17l-5-5"
-            stroke="white"
-            strokeWidth={2.25}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.45, ease: "easeOut", delay: 0.3 }}
-          />
+        <svg viewBox="0 0 24 24" fill="none" className="absolute inset-0 m-auto size-10">
+          <path d="M20 6 9 17l-5-5" stroke="white" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </motion.span>
     </button>
