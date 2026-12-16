@@ -4,6 +4,7 @@ import { UploadButton } from "@/components/experiments/upload-button";
 import { AvatarGroup } from "@/components/experiments/avatar-group";
 import { BillPrinter } from "@/components/experiments/bill-printer";
 import { Toolbar } from "@/components/experiments/toolbar";
+import { SuccessBadge } from "@/components/experiments/success-badge";
 import { SearchBox } from "@/components/experiments/search-box";
 
 export type Experiment = {
@@ -23,6 +24,6 @@ export const experiments: Experiment[] = [
   { id: "avatar-group", title: "Avatar hover", description: "Lift, focus and tooltip on hover", Demo: AvatarGroup },
   { id: "bill-printer", title: "Bill generation", description: "A receipt printing out of the machine", Demo: BillPrinter },
   { id: "toolbar", title: "Toolbar", description: "Hover states and delayed tooltips", Demo: Toolbar },
-  { id: "button-7", title: "Button animation", description: "Smooth transition of states" },
+  { id: "success-badge", title: "Success", description: "Metallic badge with a drawn check", Demo: SuccessBadge },
   { id: "button-8", title: "Button animation", description: "Smooth transition of states" },
 ];
