@@ -3,10 +3,9 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 
-const GREEN = "52, 168, 104";
 const SPRING = { type: "spring", stiffness: 260, damping: 22 } as const;
 
-/** Success badge: a slowly rotating metallic disc with a fixed check, and two fading halos. Click to replay. */
+/** Success badge: a glossy green sphere whose light slowly orbits, a fixed check, and two flat halos. Click to replay. */
 export function SuccessBadge() {
   const [run, setRun] = useState(0);
 
@@ -16,57 +15,52 @@ export function SuccessBadge() {
       type="button"
       aria-label="Success"
       onClick={() => setRun((r) => r + 1)}
-      className="relative flex size-36 cursor-pointer items-center justify-center rounded-full outline-none"
+      className="relative flex size-40 cursor-pointer items-center justify-center rounded-full outline-none"
     >
-      {/* Halo layers: the badge colour fading outwards */}
+      {/* Halo layers: flat tints of the badge colour, fading outwards */}
       <motion.span
         aria-hidden
-        className="absolute size-[136px] rounded-full"
-        style={{ background: `radial-gradient(circle, rgba(${GREEN},0.16) 0%, rgba(${GREEN},0.08) 60%, rgba(${GREEN},0.03) 100%)` }}
+        className="absolute size-40 rounded-full bg-[#dff0d9]"
         initial={{ scale: 0.5, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ ...SPRING, delay: 0.12 }}
       />
       <motion.span
         aria-hidden
-        className="absolute size-[104px] rounded-full"
-        style={{ background: `radial-gradient(circle, rgba(${GREEN},0.3) 0%, rgba(${GREEN},0.18) 70%, rgba(${GREEN},0.1) 100%)` }}
+        className="absolute size-[118px] rounded-full bg-[#b0e0a4]"
         initial={{ scale: 0.5, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ ...SPRING, delay: 0.06 }}
       />
 
-      {/* Metallic disc */}
+      {/* Sphere */}
       <motion.span
-        className="relative size-[72px] overflow-hidden rounded-full"
+        className="relative size-20 overflow-hidden rounded-full"
         style={{
-          boxShadow: `0 6px 14px -3px rgba(${GREEN},0.55), 0 1px 2px rgba(0,0,0,0.2)`,
+          background: "radial-gradient(circle at 50% 22%, #6cc34a 0%, #4ea634 48%, #2f7c23 100%)",
+          boxShadow: "0 8px 14px -6px rgba(35,100,25,0.45)",
         }}
         initial={{ scale: 0.4, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={SPRING}
       >
-        {/* Rotating brushed-metal face (oversized so the corners never show while spinning) */}
-        <span
-          aria-hidden
-          className="badge-metal absolute -inset-3 rounded-full"
-          style={{
-            background:
-              "conic-gradient(from 0deg, #2c9b5c, #8fe6b2, #2a8d52, #6fd197, #1f7a46, #a6efc3, #2f9a5d, #7bd9a0, #238449, #96e8b8, #2c9b5c)",
-          }}
-        />
-        {/* Fixed lighting: top-left highlight, bottom-right falloff, rim bevel */}
+        {/* Light catching the surface: two soft highlights that slowly orbit */}
+        <span aria-hidden className="badge-orbit absolute inset-0">
+          <span className="absolute top-[42%] left-[14%] size-6 -translate-y-1/2 rounded-full bg-white/45 blur-[7px]" />
+          <span className="absolute top-[58%] right-[14%] size-6 -translate-y-1/2 rounded-full bg-white/35 blur-[7px]" />
+        </span>
+        {/* Fixed shading: darker underside and a soft top sheen give the ball its volume */}
         <span
           aria-hidden
           className="absolute inset-0 rounded-full"
           style={{
             background:
-              "radial-gradient(circle at 30% 24%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.12) 38%, rgba(255,255,255,0) 60%), radial-gradient(circle at 70% 82%, rgba(0,40,18,0.38) 0%, rgba(0,40,18,0) 58%)",
-            boxShadow: "inset 0 1.5px 1px rgba(255,255,255,0.65), inset 0 -2px 4px rgba(0,50,20,0.35), inset 0 0 0 0.5px rgba(0,60,25,0.35)",
+              "radial-gradient(circle at 50% 8%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 40%), linear-gradient(to bottom, rgba(0,0,0,0) 55%, rgba(10,60,10,0.28) 100%)",
+            boxShadow: "inset 0 -3px 6px rgba(10,60,10,0.25)",
           }}
         />
         {/* Check: not part of the rotating layer */}
-        <svg viewBox="0 0 24 24" fill="none" className="absolute inset-0 m-auto size-9 drop-shadow-[0_1px_1px_rgba(0,50,20,0.45)]">
+        <svg viewBox="0 0 24 24" fill="none" className="absolute inset-0 m-auto size-10 drop-shadow-[0_1px_1px_rgba(10,60,10,0.4)]">
           <motion.path
             d="M20 6 9 17l-5-5"
             stroke="white"

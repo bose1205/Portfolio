@@ -54,13 +54,13 @@ body {
   animation: sg-sweep 3s ease-in-out infinite alternate;
 }
 
-/* Slow spin for the metallic face of the success badge (the check icon sits above it and stays still). */
+/* Slow orbit for the highlights on the success badge's sphere (the check icon sits above and stays still). */
 @keyframes badge-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-.badge-metal {
+.badge-orbit {
   animation: badge-spin 14s linear infinite;
 }
