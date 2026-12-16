@@ -21,31 +21,44 @@ export function Toolbar() {
   const [selected, setSelected] = useState("move");
   const [tip, setTip] = useState<{ id: string; x: number } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const shown = useRef(false);
   const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  // The tooltip waits 800ms after hover begins, then appears above the toolbar,
-  // centred on the hovered tool.
+  // First tooltip waits 800ms. Once one is showing, moving straight to another tool swaps it
+  // instantly; leaving the toolbar hides it and the 800ms wait applies again.
   function enter(id: string, el: HTMLElement) {
     clearTimeout(timer.current);
-    setTip(null);
     const barBox = bar.current?.getBoundingClientRect();
-    const box = el.getBoundingClientRect();
     if (!barBox) return;
-    const x = box.left - barBox.left + box.width / 2;
-    timer.current = setTimeout(() => setTip({ id, x }), TOOLTIP_DELAY_MS);
+    const box = el.getBoundingClientRect();
+    const next = { id, x: box.left - barBox.left + box.width / 2 };
+    if (shown.current) {
+      setTip(next);
+    } else {
+      timer.current = setTimeout(() => {
+        shown.current = true;
+        setTip(next);
+      }, TOOLTIP_DELAY_MS);
+    }
   }
 
-  function leave() {
+  // Leaving a tool before the first tooltip has appeared cancels it.
+  function leaveTool() {
+    if (!shown.current) clearTimeout(timer.current);
+  }
+
+  function leaveBar() {
     clearTimeout(timer.current);
+    shown.current = false;
     setTip(null);
   }
 
   const active = TOOLS.find((t) => t.id === tip?.id);
 
   return (
-    <div ref={bar} className="relative" onMouseLeave={leave}>
+    <div ref={bar} className="relative" onMouseLeave={leaveBar}>
       {tip && active && (
         <div
           role="tooltip"
@@ -78,9 +91,10 @@ export function Toolbar() {
                 onClick={() => setSelected(id)}
                 onMouseEnter={(e) => enter(id, e.currentTarget)}
                 onFocus={(e) => enter(id, e.currentTarget)}
-                onBlur={leave}
+                onMouseLeave={leaveTool}
+                onBlur={leaveBar}
                 className={`flex size-[34px] cursor-pointer items-center justify-center rounded-[10px] outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-black/20 ${
-                  isSelected ? "bg-[#1c1c1a] text-[#fdfdfb]" : "text-[#2f2f2c] hover:bg-white"
+                  isSelected ? "bg-white text-[#2f2f2c] shadow-[0_1px_1px_rgba(0,0,0,0.08)]" : "text-[#2f2f2c] hover:bg-white"
                 }`}
               >
                 <Icon size={18} strokeWidth={1.5} />
